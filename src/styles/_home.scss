@@ -1,0 +1,227 @@
+// 6. PAGE ACCUEIL — HERO, FICHE PROFIL.INFRA & PORTAIL
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.65rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.hero-title .accent {
+  background: linear-gradient(135deg, var(--primary), #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.8vw, 1.12rem);
+  color: var(--text-secondary);
+  max-width: 60ch;
+  margin-bottom: 1.6rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.15;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Fiche synthétique style profil.infra */
+.infra-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.infra-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: linear-gradient(180deg, #f0f9ff, #e6f3ff);
+  border-bottom: 1px solid var(--border);
+}
+
+.infra-dots {
+  display: inline-flex;
+  gap: 0.42rem;
+}
+
+.infra-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #93c5fd;
+}
+
+.infra-dots span:nth-child(2) {
+  background: #60a5fa;
+}
+
+.infra-dots span:nth-child(3) {
+  background: var(--primary);
+}
+
+.infra-filename {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--primary-hover);
+}
+
+.infra-body {
+  padding: 1.25rem 1.35rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.infra-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+
+.infra-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.infra-key {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.infra-val {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.infra-val a {
+  color: var(--primary);
+}
+
+.infra-val a:hover {
+  text-decoration: underline;
+}
+
+/* Cartes Portail (Hub) */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.hub-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-md);
+}
+
+.hub-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.hub-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.hub-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--primary-hover);
+  background: var(--primary-tint);
+  border: 1px solid var(--border);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+}
+
+.hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 0.25rem;
+}
+
+.hub-arrow {
+  transition: transform var(--transition);
+}
+
+.hub-card:hover .hub-arrow {
+  transform: translateX(4px);
+}

@@ -1,0 +1,98 @@
+// 4. STRUCTURE DES VUES (NAVIGATION SPA)
+main {
+  min-height: calc(100vh - var(--header-height) - 96px);
+}
+
+.page-view {
+  display: none;
+  padding: clamp(2.2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 4.75rem);
+  animation: pageFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-view.is-active {
+  display: block;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-block {
+  margin-top: clamp(2.8rem, 5vw, 4.25rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  border: 1px solid #bae6fd;
+  color: var(--primary-hover);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--text);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.page-header {
+  max-width: 720px;
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+.page-title {
+  font-size: clamp(2rem, 4.6vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.page-subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.12rem);
+  color: var(--text-secondary);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  font-weight: 700;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin-top: 0.3rem;
+}

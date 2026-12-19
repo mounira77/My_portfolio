@@ -1,0 +1,8 @@
+// Points de rupture et préférences utilisateur
+@mixin down($width) {
+  @media (max-width: $width) { @content; }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) { @content; }
+}
