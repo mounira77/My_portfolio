@@ -1,16 +1,18 @@
 import Icon from '../components/Icons'
 import Reveal from '../components/Reveal'
-import { LANGUAGES, SKILLS } from '../data/content'
+import { useLang } from '../i18n/LanguageContext'
+import { useContent } from '../i18n/useLocalizedData'
 
 export default function Skills() {
+  const { t } = useLang()
+  const { LANGUAGES, SKILLS } = useContent()
+
   return (
     <div className="container">
       <div className="page-header">
-        <span className="eyebrow">Socle technique</span>
-        <h1 className="page-title">Compétences clés</h1>
-        <p className="page-subtitle">
-          Une expertise opérationnelle couvrant l'infrastructure Windows, le support de proximité, la gestion des données et le développement d'applications web modernes.
-        </p>
+        <span className="eyebrow">{t.skills.eyebrow}</span>
+        <h1 className="page-title">{t.skills.title}</h1>
+        <p className="page-subtitle">{t.skills.subtitle}</p>
       </div>
 
       <div className="skills-grid">
@@ -39,7 +41,7 @@ export default function Skills() {
       </div>
 
       <div className="section-block">
-        <h2 className="section-title" style={{ marginBottom: '1rem' }}>Langues</h2>
+        <h2 className="section-title" style={{ marginBottom: '1rem' }}>{t.skills.languages}</h2>
         <div className="lang-strip">
           {LANGUAGES.map((lang) => (
             <Reveal className="lang-card" key={lang.name}>

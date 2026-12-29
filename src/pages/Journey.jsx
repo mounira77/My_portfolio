@@ -1,20 +1,22 @@
 import Reveal from '../components/Reveal'
-import { EDUCATION, EXPERIENCES } from '../data/content'
+import { useLang } from '../i18n/LanguageContext'
+import { useContent } from '../i18n/useLocalizedData'
 
 export default function Journey() {
+  const { t } = useLang()
+  const { EDUCATION, EXPERIENCES } = useContent()
+
   return (
     <div className="container">
       <div className="page-header">
-        <span className="eyebrow">Expériences &amp; Formation</span>
-        <h1 className="page-title">Mon parcours professionnel</h1>
-        <p className="page-subtitle">
-          Une double culture terrain : plus de 10 ans en administration systèmes, réseaux et support utilisateurs, complétés par une reconversion réussie en développement web et des certifications Google récentes.
-        </p>
+        <span className="eyebrow">{t.journey.eyebrow}</span>
+        <h1 className="page-title">{t.journey.title}</h1>
+        <p className="page-subtitle">{t.journey.subtitle}</p>
       </div>
 
       <div className="timeline-layout">
         <div>
-          <h2 className="section-title" style={{ marginBottom: '1.25rem' }}>Expériences professionnelles</h2>
+          <h2 className="section-title" style={{ marginBottom: '1.25rem' }}>{t.journey.experience}</h2>
           <div className="timeline">
             {EXPERIENCES.map((exp) => (
               <Reveal as="article" className="timeline-item" key={exp.period + exp.role}>
@@ -32,7 +34,7 @@ export default function Journey() {
         </div>
 
         <div>
-          <h2 className="section-title" style={{ marginBottom: '1.25rem' }}>Diplômes &amp; Certifications</h2>
+          <h2 className="section-title" style={{ marginBottom: '1.25rem' }}>{t.journey.education}</h2>
           <div className="edu-stack">
             {EDUCATION.map((edu) => (
               <Reveal as="article" className="edu-card" key={edu.title}>

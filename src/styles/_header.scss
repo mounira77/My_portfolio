@@ -131,3 +131,45 @@
 .burger-btn.is-open .burger-line:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
+
+// Sélecteur de langue FR / EN
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.lang-btn {
+  min-width: 38px;
+  min-height: 34px;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+
+  &:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  &.is-active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+}

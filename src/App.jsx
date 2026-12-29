@@ -4,7 +4,9 @@ import Header from './components/Header'
 import ProjectModal from './components/ProjectModal'
 import RouteProgress from './components/RouteProgress'
 import { SITE } from './data/content'
-import { PAGES, PROJECTS } from './data/projects'
+import { PAGES } from './data/projects'
+import { LanguageProvider, useLang } from './i18n/LanguageContext'
+import { useProjects } from './i18n/useLocalizedData'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
 import Journey from './pages/Journey'
@@ -14,17 +16,22 @@ import { RouterProvider, useRouter } from './router'
 
 function Pages({ onOpenProject }) {
   const { page } = useRouter()
+  const { t } = useLang()
 
-  // Titre du document + retour en haut à chaque changement de page
+  // Titre du document (suit la langue) : mis à jour à chaque page ou changement de langue
   useEffect(() => {
-    document.title = page === 'accueil' ? SITE.baseTitle : `${PAGES[page]} — ${SITE.name}`
+    document.title = page === 'accueil' ? t.baseTitle : `${t.nav[page]} — ${SITE.name}`
+  }, [page, t])
+
+  // Retour en haut à chaque changement de page
+  useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
   }, [page])
 
   return (
     <main id="mainContent">
-      <section className="page-view is-active" key={page} aria-label={PAGES[page]}>
+      <section className="page-view is-active" key={page} aria-label={t.nav[page]}>
         {page === 'accueil' && <Home onOpenProject={onOpenProject} />}
         {page === 'parcours' && <Journey />}
         {page === 'competences' && <Skills />}
@@ -35,10 +42,12 @@ function Pages({ onOpenProject }) {
   )
 }
 
-export default function App() {
+function Shell() {
+  const { t } = useLang()
+  const projects = useProjects()
   const [openProjectId, setOpenProjectId] = useState(null)
   const closeProject = useCallback(() => setOpenProjectId(null), [])
-  const project = PROJECTS.find((p) => p.id === openProjectId) || null
+  const project = projects.find((p) => p.id === openProjectId) || null
 
   return (
     <RouterProvider>
@@ -53,7 +62,7 @@ export default function App() {
           main?.focus()
         }}
       >
-        Aller au contenu principal
+        {t.skipLink}
       </a>
       <RouteProgress />
       <Header />
@@ -61,5 +70,13 @@ export default function App() {
       <ProjectModal project={project} onClose={closeProject} />
       <Footer />
     </RouterProvider>
+  )
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <Shell />
+    </LanguageProvider>
   )
 }
