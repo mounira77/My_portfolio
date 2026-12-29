@@ -33,6 +33,7 @@ export const PROJECTS = deepFreeze([
     ],
     stack: ["React", "Vite", "Sass", "Node.js", "SQL"],
     githubUrl: "https://github.com/mounira77",
+    liveUrl: "https://my-first-project-front.onrender.com/",
     svg: `<svg viewBox="0 0 400 200" aria-hidden="true">
       <rect x="40" y="24" width="320" height="152" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
       <rect x="40" y="24" width="320" height="28" rx="14" fill="#e0f2fe"/>

@@ -63,7 +63,9 @@
   background: var(--surface);
   font-size: 0.9rem;
   min-height: 42px;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .search-input:focus {
@@ -86,7 +88,10 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-xs);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .project-card:hover {
@@ -235,7 +240,9 @@
   justify-content: center;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
 
 .modal-close:hover {
@@ -263,6 +270,23 @@
 .modal-title {
   font-size: clamp(1.4rem, 2.8vw, 1.85rem);
   font-weight: 800;
+}
+
+.live-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--primary-light);
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--primary-hover);
+  }
+
+  &::after {
+    content: " ↗";
+    font-size: 0.75em;
+  }
 }
 
 .modal-text {
@@ -296,7 +320,7 @@
 }
 
 .modal-highlights li::before {
-  content: '✓';
+  content: "✓";
   position: absolute;
   left: 0;
   color: var(--primary);
